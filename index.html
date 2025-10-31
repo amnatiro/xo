@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<canvas id="myCanvas" width="450" height="450" onclick="Crtaj(event)">
+Your browser does not support the HTML canvas tag.
+</canvas>
+
+<script>
+var canvasSetup = document.getElementById("myCanvas");
+var ctx = canvasSetup.getContext("2d");
+
+// Kreiraj matricu koja prati popunjenost svakog polja
+var isFilled = [
+    [false, false, false],
+    [false, false, false],
+    [false, false, false]
+];
+
+// Iscrtavanje mreže (4 linije za pravougaoni raspored)
+ctx.beginPath();
+ctx.moveTo(150, 0);
+ctx.lineTo(150, 450);
+ctx.stroke();
+ctx.moveTo(300, 0);
+ctx.lineTo(300, 450);
+ctx.stroke();
+ctx.moveTo(0, 150);
+ctx.lineTo(450, 150);
+ctx.stroke();
+ctx.moveTo(0, 300);
+ctx.lineTo(450, 300);
+ctx.stroke();
+
+var broj = 1;  // O: 1, X: 0
+
+function Crtaj(event) {
+    // Pozicija canvas-a na ekranu
+    var elemLeft = canvasSetup.getBoundingClientRect().left;
+    var elemTop = canvasSetup.getBoundingClientRect().top;
+
+    // Pozicija klika u odnosu na canvas
+    var x = event.clientX - elemLeft;
+    var y = event.clientY - elemTop;
+
+    // Računanje u koji red i kolonu je kliknuto
+    var row = Math.floor(y / 150);  // Svaka visina kvadrata je 150px
+    var col = Math.floor(x / 150);  // Svaka širina kvadrata je 150px
+
+    // Proveri da li je polje već popunjeno
+    if (isFilled[row][col]) {
+        console.log("Polje je već popunjeno!");
+        return; // Ako je polje popunjeno, izađi iz funkcije
+    }
+
+    // Oznaci polje kao popunjeno
+    isFilled[row][col] = true;
+
+    // Iscrtavanje O ili X na osnovu broja
+    if (broj == 1) {
+        ctx.beginPath();
+        ctx.fillStyle = "red";
+        ctx.arc(col * 150 + 75, row * 150 + 75, 60, 0, 2 * Math.PI);
+        ctx.fill();
+        ctx.fillStyle = "black";
+        broj = 0;  // Sledeće je X
+    } else {
+        var offsetX = col * 150;
+        var offsetY = row * 150;
+        ctx.moveTo(offsetX + 20, offsetY + 20);
+        ctx.lineTo(offsetX + 130, offsetY + 130);
+        ctx.stroke();
+        ctx.moveTo(offsetX + 20, offsetY + 130);
+        ctx.lineTo(offsetX + 130, offsetY + 20);
+        ctx.stroke();
+        broj = 1;  // Sledeće je O
+    }
+}
+</script>
+
+</body>
+</html>
